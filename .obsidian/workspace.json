@@ -1,0 +1,209 @@
+{
+  "main": {
+    "id": "c21e18bb233e1aed",
+    "type": "split",
+    "children": [
+      {
+        "id": "dd4b6f3ef0e28f5b",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "c688ad506553276a",
+            "type": "leaf",
+            "state": {
+              "type": "empty",
+              "state": {},
+              "icon": "lucide-file",
+              "title": "New tab"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "vertical"
+  },
+  "left": {
+    "id": "6e9876b4bbee766f",
+    "type": "split",
+    "children": [
+      {
+        "id": "e86704643cfb2773",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "7ee31856092d73bb",
+            "type": "leaf",
+            "state": {
+              "type": "file-explorer",
+              "state": {
+                "sortOrder": "alphabetical",
+                "autoReveal": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-folder-closed",
+              "title": "Files"
+            }
+          },
+          {
+            "id": "354d89b958858d6a",
+            "type": "leaf",
+            "state": {
+              "type": "search",
+              "state": {
+                "query": "",
+                "matchingCase": false,
+                "explainSearch": false,
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical"
+              },
+              "icon": "lucide-search",
+              "title": "Search"
+            }
+          },
+          {
+            "id": "a1abc2bef6dee63e",
+            "type": "leaf",
+            "state": {
+              "type": "bookmarks",
+              "state": {
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-bookmark",
+              "title": "Bookmarks"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300
+  },
+  "right": {
+    "id": "fd469e512c403da7",
+    "type": "split",
+    "children": [
+      {
+        "id": "c7bd79ee87a939e8",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "6164f487954e1acf",
+            "type": "leaf",
+            "state": {
+              "type": "backlink",
+              "state": {
+                "file": "AETHER Flight computer PCB application notes & calculations.md",
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical",
+                "showSearch": false,
+                "searchQuery": "",
+                "backlinkCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-coming-in",
+              "title": "Backlinks"
+            }
+          },
+          {
+            "id": "cb5b368a4771bb12",
+            "type": "leaf",
+            "state": {
+              "type": "outgoing-link",
+              "state": {
+                "file": "AETHER Flight computer PCB application notes & calculations.md",
+                "linksCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-going-out",
+              "title": "Outgoing links"
+            }
+          },
+          {
+            "id": "0d420145abccbebe",
+            "type": "leaf",
+            "state": {
+              "type": "tag",
+              "state": {
+                "sortOrder": "frequency",
+                "useHierarchy": true,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-tags",
+              "title": "Tags"
+            }
+          },
+          {
+            "id": "fcfd580aa92e9870",
+            "type": "leaf",
+            "state": {
+              "type": "all-properties",
+              "state": {
+                "sortOrder": "frequency",
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-archive",
+              "title": "All properties"
+            }
+          },
+          {
+            "id": "eab9ac2e3ecf7d99",
+            "type": "leaf",
+            "state": {
+              "type": "outline",
+              "state": {
+                "file": "AETHER Flight computer PCB application notes & calculations.md",
+                "followCursor": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-list",
+              "title": "Outline"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300,
+    "collapsed": true
+  },
+  "left-ribbon": {
+    "hiddenItems": {
+      "switcher:Open quick switcher": false,
+      "graph:Open graph view": false,
+      "canvas:Create new canvas": false,
+      "daily-notes:Open today's daily note": false,
+      "templates:Insert template": false,
+      "command-palette:Open command palette": false,
+      "bases:Create new base": false,
+      "audio-recorder:Start/stop recording": false,
+      "drawio:Launch draw.io editor": false
+    }
+  },
+  "active": "7ee31856092d73bb",
+  "lastOpenFiles": [
+    "Board render - preprod.png",
+    "AETHER Flight computer PCB application notes & calculations.md",
+    "Pasted image 20261129201942.png",
+    "10.md",
+    "Pasted image 20261129180620.png",
+    "Pasted image 20261129180603.png",
+    "Pasted image 20261129180550.png",
+    "Pasted image 20261129180029.png",
+    "Pasted image 20261129180003.png",
+    "Datasheets/Power/TI TPS63802DLAR.pdf",
+    "TPS63802 Application circuit.svg",
+    "WBDesign1.svg",
+    "AETHER Flight Computer System Documentation.md",
+    "Untitled.base",
+    "Aether PCB Block diagram.drawio",
+    "AETHER Flight computer PCB application notes & calculations.pdf",
+    "Datasheets/SEMTECH SX1262IMLTRT.pdf"
+  ]
+}
