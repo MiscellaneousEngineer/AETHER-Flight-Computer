@@ -190,15 +190,18 @@
       "drawio:Launch draw.io editor": false
     }
   },
-  "active": "7ee31856092d73bb",
+  "active": "ab793b46b307d050",
   "lastOpenFiles": [
     "AETHER Flight Computer System Documentation.md",
     "Datasheets/Power/TI TPS63802DLAR.pdf",
+    "AETHER Flight computer PCB application notes & calculations.md",
+    "Datasheets/Power/SLM6300_EN.pdf",
+    "Datasheets/SLM6300_EN.pdf",
+    "SLM6300_EN.pdf",
     "Datasheets/Sensors/ST LSM6DSO32TR.pdf",
     "Datasheets/Sensors/TE Connectivity MS561101BA03-50.pdf",
     "Datasheets/Sensors/MEMSIC MMC5983MA.pdf",
     "TPS63802 Application circuit.svg",
-    "AETHER Flight computer PCB application notes & calculations.md",
     "Pasted image 20261129201942.png",
     "Board render - preprod.png",
     "10.md",
@@ -210,7 +213,6 @@
     "WBDesign1.svg",
     "Untitled.base",
     "Aether PCB Block diagram.drawio",
-    "AETHER Flight computer PCB application notes & calculations.pdf",
-    "Datasheets/SEMTECH SX1262IMLTRT.pdf"
+    "AETHER Flight computer PCB application notes & calculations.pdf"
   ]
 }
