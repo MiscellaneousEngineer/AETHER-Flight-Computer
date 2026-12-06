@@ -1,0 +1,2 @@
+This is the documentation for the AETHER Flight Computer system, which consists of two AETHER Flight Controllers, external arming switches and other hardware. 
+This document covers hardware features, external communication with other modules, and inter - controller communication, as well as the main logic behind the code being run on each flight controller.
