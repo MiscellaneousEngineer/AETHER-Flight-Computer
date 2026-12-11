@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "AETHER Flight Computer System Documentation.md",
+                "file": "AETHER Flight computer PCB application notes & calculations.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "AETHER Flight Computer System Documentation"
+              "title": "AETHER Flight computer PCB application notes & calculations"
             }
           },
           {
@@ -206,11 +206,11 @@
   },
   "active": "bcf6cc173618af29",
   "lastOpenFiles": [
+    "AETHER Flight Computer System Documentation.md",
     "AETHER Flight computer PCB application notes & calculations.md",
     "Datasheets/SEMTECH SX1262IMLTRT.pdf",
     "Datasheets/Sensors/ST LSM6DSO32TR.pdf",
     "Datasheets/Sensors/MEMSIC MMC5983MA.pdf",
-    "AETHER Flight Computer System Documentation.md",
     "Board render - preprod.png",
     "Datasheets/Power/BQ24074.pdf",
     "Aether PCB Block diagram.drawio",
