@@ -1,6 +1,9 @@
 This is the documentation for the AETHER Flight Computer system, which consists of two AETHER Flight Controllers, external arming switches and other hardware. 
 This document covers hardware features, external communication with other modules, and inter - controller communication, as well as the main logic behind the code being run on each flight controller.
 
+>[!Note]
+>For a detailed overview on the actual design of the PCB and it's internal architecture, see [[AETHER Flight computer PCB application notes & calculations]]
+>For a quick presentation of the system, see 
 # Unit Assembly
 ## Mechanical mounting
 - The boards are mounted on a 3D printed frame that provides the mounting interfaces for the arming switches and batteries using 6mm standoffs and standard M3 hardware.
@@ -13,9 +16,20 @@ This document covers hardware features, external communication with other module
 ## Rocket integration
 
 
-## Software integration
+# Software
 
+>[!Note]
+>This is an architectural overview of the system. To see the precise applications of theese algorithims, consult the _source code_
 ### Inter board protocol and decision tree
+- **Authority (board - in - command) system**
+```mermaid
+flowchart LR
+  GP([GPIO]) --> IOman
+  AUTHORITY --> IOman
+	IOman{"Hardware IO Managment - SN74 Logic gate buffer"}
+	pad --> resin(10K Sense resistor) --> GP
+	IOman -->|HIGH| reso(Output resistor) --> pad(Output pad)
+```
 
 ### Base telemetry collection and transfer
 

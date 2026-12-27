@@ -11,17 +11,45 @@
             "id": "83388be1b3f22e24",
             "type": "leaf",
             "state": {
+              "type": "pdf",
+              "state": {
+                "file": "Datasheets/Sensors/ST LSM6DSO32TR.pdf"
+              },
+              "icon": "lucide-file-text",
+              "title": "ST LSM6DSO32TR"
+            }
+          },
+          {
+            "id": "376803597ed40f85",
+            "type": "leaf",
+            "state": {
               "type": "markdown",
               "state": {
-                "file": "AETHER Flight computer PCB application notes & calculations.md",
+                "file": "AETHER Flight Computer System.md",
                 "mode": "source",
-                "source": false
+                "source": false,
+                "backlinks": null,
+                "propertiesDisplay": null,
+                "inlineTitle": null
               },
               "icon": "lucide-file",
-              "title": "AETHER Flight computer PCB application notes & calculations"
+              "title": "AETHER Flight Computer System"
+            }
+          },
+          {
+            "id": "ecdaeefde20d77c5",
+            "type": "leaf",
+            "state": {
+              "type": "pdf",
+              "state": {
+                "file": "Datasheets/Compute/RP-008373-DS-2-rp2350-datasheet.pdf"
+              },
+              "icon": "lucide-file-text",
+              "title": "RP-008373-DS-2-rp2350-datasheet"
             }
           }
-        ]
+        ],
+        "currentTab": 1
       }
     ],
     "direction": "vertical"
@@ -190,33 +218,33 @@
       "drawio:Launch draw.io editor": false
     }
   },
-  "active": "7ee31856092d73bb",
+  "active": "376803597ed40f85",
   "lastOpenFiles": [
-    "CAD/Harmonic drive animation.blend@",
-    "CAD/Harmonic drive animation.blend1",
-    "CAD/Harmonic drive animation.blend",
-    "Datasheets/GPIO/TI SN74LVC2G125DCUR.pdf",
-    "Datasheets/GPIO/TI SN65HVD230DR.pdf",
-    "Datasheets/GPIO/TI LM66100DCKR.pdf",
-    "Datasheets/GPIO",
-    "AETHER FC FUNC.drawio",
-    "Datasheets/Telemetry/TI SN74LVC1G125DBVR.pdf",
     "AETHER Flight Computer System Documentation.md",
-    "Untitled.md",
+    "AETHER Flight Computer System.md",
     "AETHER Flight computer PCB application notes & calculations.md",
-    "Images/SX1262 Electrical specs.png",
     "Datasheets/Compute/RP-008373-DS-2-rp2350-datasheet.pdf",
-    "Datasheets/Telemetry/Winbond W25N01GVZEIG.pdf",
     "Images/Application design of SX1262.png",
-    "Pasted image 20261212142442.png",
-    "Images/CL21A226MAYNNNE ESR.png",
-    "Board render - preprod.png",
     "Images/CL21A226MAYNNNE DC BIAS.png",
     "Presentation.md",
+    "Board render - preprod.png",
+    "Images/TPS63802 Application circuit.svg",
+    "AETHER FC FUNC.drawio",
+    "Datasheets/Sensors/ST LSM6DSO32TR.pdf",
+    "Datasheets/Sensors/MEMSIC MMC5983MA.pdf",
+    "Datasheets/Power/BQ24074.pdf",
+    "Datasheets/Power/BQ29700DSER.pdf",
+    "Datasheets/Compute/RP-008280-DS-2-hardware-design-with-rp2350.pdf",
+    "Datasheets/Power/MAX17048.PDF",
+    "Datasheets/Power/TI TPS63802DLAR.pdf",
+    "Untitled.canvas",
+    "CAD/Harmonic drive animation.blend@",
+    "Images/SX1262 Electrical specs.png",
+    "Pasted image 20261212142442.png",
+    "Images/CL21A226MAYNNNE ESR.png",
     "Images/Rotate gif/0119.png",
     "Images/Rotate gif/0118.png",
     "Images/Rotate gif/0117.png",
-    "Images/Rotate gif/0116.png",
     "10.md"
   ]
 }

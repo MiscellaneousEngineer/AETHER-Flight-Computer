@@ -1,12 +1,17 @@
 Rev 0.1
 **WARNING : WORK IN PROGRESS DOCUMENT - sections include text drafts, unfinished or unrevised paragraphs**
 
-Note that the entire flight computer is composed of two identical PCBs and other components, with the operational architecture and integration details covered in the [[AETHER Flight Computer System Documentation]].
+>[!Note] 
+>The entire flight computer is composed of two identical PCBs and other components, with the operational architecture and integration details covered in the [[AETHER Flight Computer System Documentation]].
 The following application notes are for one PCB ( referred to as the AETHER flight _controller_, covering design decisions and component choices, unless otherwise specified.
-## RP2350 Selection criterion and component choices
-- The RP2350B was chosen as it is an inexpensive processor with a rich feature set, as well as suitable amounts of processing power for the application. I also have personal experience with Raspberry PI chips and have found them to be good candidates for versatile hardware projects where cheap and easy processing is needed.
-- Most of the component choices that are relevant to the electrical application of the chip stem from the [[RP-008280-DS-2-hardware-design-with-rp2350.pdf]] datasheet, with some additional independent design decisions.  
-- Notably : the design features a footprint for a WSON-8 Flash chip on the QSPI execution memory bus of the RP2350. This format was chosen as it supports both the 2MB W25Q16JVZPIQ **OR** the 16MB W25Q128JVPIQ. A USON-8 footprint is also available on the bus for a 8MB APS6404L-3SQR-ZR SRAM chip (or other compatible SRAM chips, with the same pinout and IC package)
+
+---
+# RP2350 Selection criterion and component choices
+- The RP2350B was chosen as it is an inexpensive but powerfull processor with a rich feature set, as well as suitable amounts of processing power for the application. Furthermore, I have personal experience with Raspberry PI chips and have found them to be good candidates for versatile hardware projects where cheap and relatively simple integration is required.
+  
+- Most of the component choices that are relevant to the electrical application of the chip stem from the [[RP-008280-DS-2-hardware-design-with-rp2350.pdf]] datasheet, with some additional independent design decisions.
+>[!Note]
+>The schematic features two same-package memory devices on schematic as of the first revision. The footprint is the WSON-8 Flash chip, placed on the QSPI execution memory bus of the RP2350. This format was chosen as it supports both the **2MB W25Q16JVZPIQ** _OR_ the **16MB W25Q128JVPIQ**. A USON-8 footprint is also available on the bus for a 8MB APS6404L-3SQR-ZR SRAM chip (or other compatible SRAM chips, with the same pinout and IC package).
 ## Failsafe architecture
 - Only one board ever has control authority, although edge cases where both boot at the same time and try to take control at the same time are covered. The board with control authority is the one that boots first : when it boots, it checks the inter board bridge, pings, and if it gets no ping back, that means that their is either no board on the other side, or it's off. When the second board boots, it also pings, and the first board pings back. This second board know knows that there's a second board, already in charge, and goes into monitor mode. Despite this, a board can be defined as the master control board, and can take control from another board by stating this. If both boards are defined as master control boards, the deciding rule is once again who booted first.
 ### Shared 3.3V bus
@@ -14,11 +19,26 @@ The following application notes are for one PCB ( referred to as the AETHER flig
 ### Input / output monitoring
 - In a two board configuration, one board monitors the other's activity, using it's own GPIO's, and the other board's stated intention (over the PIO bridge). If it starts detecting discrepancies or a board failure, it takes over control authority : either it can tell the other board to back off if it's something like a faulty sensor or dead GPIO for x reason, or it can kill the other board if it's not responding using the inter - board kill switch.
 - To achieve this while avoiding cases where a malfunctioning board clogs up I/O, each shared I/O pad first passes through a parallel 10K resistor and a **TI SN74LVC2G125DCUR** buffer. The resistor allows each flight controller to read what's going on at the I/O pad, since the **TI SN74LVC2G125DCUR** is unidirectional, and the buffer chip is connected in such a way that a board wanting to take control must drive an active high on it's board to logic state low (if the buffer is unpowered, it's inputs remain high impedance)
-
+```mermaid
+flowchart LR
+  GP([GPIO]) --> IOman
+  AUTHORITY --> IOman
+	IOman{"Hardware IO Managment - SN74 Logic gate buffer"}
+	pad --> resin(10K Sense resistor) --> GP
+	IOman -->|HIGH| reso(Output resistor) --> pad(Output pad)
+	pad <--> Wire(To device)
+```
+>[!Architecture note]
+>This design, allows for each board in the stack to remain independent of the others, while achieving multiple things :
+>- Avoiding bringing down the whole backplane if a board is down
+>- Allowing for conditional drive access to the backplane I/O
+>- Allowing read access for any board with minimal impact on backplane behaviour (through the 10K sense resistor)
 ### Kill switch
+- The RP2350 can effectively be shut down by holding it's RUN pin low. Each board is equipped with a KILL pad which allows for several boards in a stack to be able to cross-kill each other 
 
 ### Inter - board bridge
-## Power supply
+- An intermediary breakout and I/O management board is connected perpendicularly to the the main controller; which constitues the spine of the board.
+# Power supply
 - A 4.2V Li-Ion cell was chosen to provide the power for the flight controller, as this technology is fairly inexpensive, reliable, and fits the design constraints.
   The design thus features : 
 	- A Li-Ion battery charger and BMS built into the system, based on the BQ24074 for charging and power path management and the **TI BQ29700DSER** for low level cell protection.
@@ -29,35 +49,34 @@ The following application notes are for one PCB ( referred to as the AETHER flig
 - The **TI TPS63802** was chosen for this role. The [[TI TPS63802DLAR.pdf]] datasheet was used to design the converter circuit, as well as the TI [Power Designer](https://webench.ti.com/power-designer/switching-regulator?base_pn=TPS63802&origin=ODS&litsection=device_support) referenced in the datasheet.
 	  Using the Power designer workspace and the estimated operating parameters of the flight controller, the following schematic was drawn:
 	  ![[TPS6380DLAR Schematic.png]]
-	  This is a fairly typical application of the switching converter
+	  This is a fairly typical application of the switching converter - Programming resistors and values pulled from the typical application scenario for the working range.
 	  
 	- The MODE pin is tied to a GPIO (Datasheet states "PFM/PWM mode selection. Set LOW for power save mode, set HIGH for forced PWM mode. It must not be left floating.") This enables FPWM operation on choice (Forced PWM) where the controller never enters PFM mode which would cause switching noise to drop under the MHZ range - This is a problem as the downstream supply filter for the sensory array operates in the MHZ range, and input behaviour has to be predicable - in PFM mode, it is not.
-	  PFM is to be enabled when reliable sensor sampling is not needed (IDLE on the pad) and FPWM is enabled when the flight - armed status is triggered
+	  PFM is to be enabled when reliable sensor sampling is not needed (IDLE on the pad) and FPWM is enabled when the flight - armed status is triggered (meaning that telemetry logging starts - thus accurate measurements are required).
 #### Further notes
-- Converter efficiency at $10mA$ running from battery power (4.2V) is 35%. This is low - however whenever the flight controller is running off of battery power it's highly likely that it will be in flight mode (armed) with everything running : thus it will be consuming significantly more current, pushing efficiency towards the 80% threshold. Graphs 10-5 and 10-6 in the datasheet show the current vs efficiency relationship, in PFM/PWM and FPWM respectively :
+- The following graphs show the current vs efficiency relationship, in PFM/PWM and FPWM respectively :
 	![[TI Graph 10-5.png|309]]![[TI Graph 10-6.png|310]]
 
 - The typical operating frequencies of the controller are as follows:
   ![[TI Graph 10-3.png|316]]![[TI Graph 10-4.png|319]]
-		Most importantly, the operating frequency of the regulator does not drop under 1MHZ and it's switching behavior is predictable, which is critical for downstream components
+>[!Note]
+>In FPWM mode, the operating frequency of the regulator does not drop under 1MHZ and it's switching behavior is predictable, both of which are critical to ensure that the RC AVDD power supply filter does it's job, and thus that the downstream sensor provide accurate measurements.
 ### Battery charging
-- The **TI BQ24074RGTR** battery charger IC was chosen for this role, design decisions for it's integration were based on information from the datasheet.
+- The **TI BQ24074RGTR** battery charger IC was chosen for this role, design decisions for it's integration were based on information from the datasheet. Programming
 #### Charging
-
 - For a battery capacity of at least $500mAh$ with a max charge of ~ 0.8C
 	$R_{ISET} = K_{ISET} \div I_{GHG}$ 
   	$K_{ISET} = 890A\ohm$ 
   	$R_{ISET} = 890A\ohm \div (0.5 \times 0.8) = 2225\ohm$
 	The nearest standard value for this case is $2.2k\ohm$
-	
 - To calculate termination current resistor set value with a termination current of 10% of charging current ($400mA$) :
 	$R_{ITERM} = I_{ITERM} \times R_{ISET} \div 0.030$ 
   	$I_{TERM} = 0.1 \times 400mA = 40mA$
   	$R_{ITERM} = I_{TERM} \times R_{ISET} \div 0.030 = 40 \times 2.2 \div 0.030 = 2933\ohm$
 	The nearest standard value for this case is $3k\ohm$
 	
-- For a safety timer of 8 hours with a max charge of ~ 0.8C
-	$R_{TMR} = t_{MAXCHG} \div (10 \times K_{TMR})$ 
+- For a safety timer of 8 hours with a max charge of $~ 0.8C$
+	$R_{TMR} = t_{MAXCHG} \div (10 \times K_{TMR})$ s
   	$K_{TMR} = 48s/k\ohm$ 
   	$R_{TMR} = (8hr \times 3600s/hr) \div (10 \times 48s/k\ohm) = 60k\ohm$
 	The nearest standard value for this case is exactly our result : $60k\ohm$
@@ -75,9 +94,8 @@ The following application notes are for one PCB ( referred to as the AETHER flig
 #### 1.1 : Overview
 - The purpose of this section is to explain design choices and calculations behind the power supply filtering network that powers the sensors integrated into the flight controller. The sensor subsystem is fed directly off the **TI TPS63802** buck/boost regulator configured for a 3.3V output.
   
-- Although it fits its role well of providing high switching efficiency and a compact footprint for a fairly wide range of voltages, it's fundamental operation introduces voltage and current disturbances into power supply. These periodic disturbances are not a concern for most of the digital ICs on board the flight controller, but can be problematic for partially analog sensors, like those integrated onto the flight controller, providing essential information during flight.
-  
-- The objective is to attenuate switching related disturbances before they reach the sensor supply pins, while maintaining adequate voltage regulation, transient response and power integrity.
+	- Although it fits its role well of providing high switching efficiency and a compact footprint for a fairly wide range of voltages, it's ==🔴fundamental operation introduces voltage and current disturbances into power supply==. These periodic disturbances are not a concern for most of the digital ICs on board the flight controller, but can be problematic for partially analog sensors, like those integrated onto the flight controller, providing essential information during flight.
+	- The objective is to attenuate switching related disturbances before they reach the sensor supply pins, while maintaining adequate voltage regulation, transient response and power integrity.
 #### 1.2 : Design objectives
 - The filtering network must : 
 	  1 : Attenuate the switching fundamental generated by the **TPS63802**
@@ -126,9 +144,9 @@ y=20 \times \log_{10}(\frac{1}{\sqrt{1 + (x \times 2 \times \pi \times R \times 
   Formulas and fundamentals are pulled from PEI 4th Edition, alongside my own knowledge.
 - Using *Ohm's law* we can estimate the voltage drop that the sensors see on the other side of the filter : $$U = RI = 10\ohm \times 10mA$$
   $$100mV = 10\ohm \times 10mA$$
-  The sensors see 3.2V on their side of the filter, with all of them running : this is perfectly fine as they all have some flexibility on their input voltage.
-  Note : the resistor should also be confirmed to be of enough wattage to support this load (dissipation as well)
-- The following cap is suitable : CL21A226MAYNNNE. It has an effective capacitance of 14µF at 3.3V (-37% capacitance)
+  The sensors see 3.2V on their side of the filter, with all of them running : this is perfectly fine as they all have some flexibility on their input voltage, as does the RP2350 regarding logic level highs at 3.3V.
+- The resistor is an 0603 rated for 100mW; $10 \times 0.010^2 = 0.001W \text{ (1mW)}$ so it's largely sufficient.
+- The following ceramic capacitor is suitable : **CL21A226MAYNNNE**. It has an effective capacitance of 14µF at 3.3V (-37% capacitance), which is close enough to the target capacitance that it makes no significant difference.
   ![[CL21A226MAYNNNE DC BIAS.png|331]]![[CL21A226MAYNNNE ESR.png|329]]
 
 
@@ -138,19 +156,19 @@ y=20 \times \log_{10}(\frac{1}{\sqrt{1 + (x \times 2 \times \pi \times R \times 
 	- A magnometer to provide orientation data of the rocket [[MEMSIC MMC5983MA.pdf]]
 	- A barometer to provide high speed altitude estimation [[TE Connectivity MS561101BA03-50.pdf]]
 - Other sensors are on board - a GPS, and temperature sensors on both boards and mounted externally on the rocket to provide accurate air temperature measurements
-#### Integration
+### Integration
+- The dedicated SPI bus for the IMU and Gauss sensor has a data rate of around 100kB/s (see integration notes
 ##### IMU board integration notes
-- **BUS choice** : The SPI bus is selected as it's the fastest and most simple option as the data flow with gyro and accel measurements running at high speed produces significant overhead. (6.66Khz @ 14b per sample = 93kB/s >> I2C 400kHz capability)
-- $100nF$ caps required on VCC and VDDIO
+- **BUS choice** : The SPI bus is selected as it's fast and pin efficient as the data flow with gyro and accel measurements running at high speed produces significant overhead that I2C cannot handle (6.66Khz @ 14b per sample = 93kB/s >> I2C 400kHz capability)
+- $100nF$ caps required on VCC and VDDIO for local power supply decoupling
 
-##### Magnometer integration notes
+##### Gauss sensor integration notes
 - SPI, shares IMU bus, light overhead (1KHz @ 7b per sample =  7kB/s)
 - **MEASUREMENTS WHEN RADIO TX ACTIVE SHOULD BE IGNORED, UNLESS ACTIVE TX_ON OFFSET APPLIED**
-
 ##### Barometer integration notes
 - Runs on an I2C bus ( datasheet states that supposedly it's less noisy ) shared with the **MAX17048** (polled very rarely and can be scheduled) since it's data rate is much less and conversion at OSR 4096 takes 8.22 ms as per datasheet numbers (100hz @ 3b = 300b/s)
-- **Board cleaning MUST be skipped to protect the sensor**
-- Address 0x76 or 0x77
+- **Board cleaning MUST be skipped to protect the sensor** - or sensor fit after.
+- Address 0x76 or 0x77, depending on whether R16 **or** R17 is fit.
 
 ---
 ## Telemetry
@@ -158,15 +176,18 @@ y=20 \times \log_{10}(\frac{1}{\sqrt{1 + (x \times 2 \times \pi \times R \times 
 - A LoRa radio based on the **SEMTECH SX1262IMLTRT** provides a live data stream to a ground station to follow the rockets flight in real - time, and to provide recovery coordinates. 869.3 to 869.65 MHZ allows for 500mW transmission at a duty cycle of 10% or less. 22DBM
 - The SD card slot on the board is not for active flight data logging : it's for data transfer post flight, after the rocket is on the ground.
 ### LoRa radio application notes
-- **THE CAN OVER THE RF CIRCUIT MUST BE NON MAGNETIC**
+- **==🔴THE CAN OVER THE RF CIRCUIT MUST BE NON MAGNETIC, AND MADE FROM A NON FERROUS MATERIAL TO AVOID MAGNETIC SHOCK FROM DAMAGING THE SENSOR ON TAKEOFF==**
 - Radio band : $869.4$ to $869.65 MHz$, (bandspace of $250kHz$) with a channel bandwidth of $125kHz$ leaves $62.5kHz$ on either side to stay within the right band.
 - $V_{BAT}$ and $V_{BATIO}$ are fed from the primary on - board 3.3V regulator.
 - DC-DC regulator for the radio is best. The following table describes recommended inductors for use in the regulator :
 	Table 5-3: Recommended 15µH Inductors Reference Manufacturer Value (µH) Idc max (mA) Freq (MHz) DCR (ohm) Package (L x W x H in mm) LPS3010-153 Coilcraft 15 370 43 0.95 2.95 x 2.95 x 0.9 MLZ2012N150L TDK 15 90 40 0.47 2 x 1.25 x 1.25 MLZ2012M150W TDK 15 120 40 0.95 2 x 1.25 x 1.25 VLS2010ET-150M TDK 15 440 40 1.476 2 x 2 x 1 VLS2012ET-150M TDK 15 440 40 1.062 2 x 2 x 1.2
 	We'll use the **MLZ2012M150W** as it's available on LCSC and is cheap.
+	
 - Crystal oscillator on DIO3 : It is recommended to use a TCXO (Temperature Compensated Crystal Oscillator) if the application is expected to have reduced heat dissipation or experience extreme temperature variation. Our rocket will experience both.
-	  Semtech fits the NDK NT2016SF 32 MHz (END4263D) or Rakon RST2016N, the latter of which is available on LCSC as C36338880. It is connected to XTA through a $220\ohm$ resistor and a $10pF$ DC-cut capacitor
-  For RF front end, we use the values from the BOM of the Semtech **SX1262MB1DAS**, characterised at 868 MHZ band operation at $+22dBm$
+	  Semtech fits the NDK NT2016SF 32 MHz (END4263D) or Rakon RST2016N, the first of which is available on LCSC as C36338880. It is connected to XTA through a $220\ohm$ resistor and a $10pF$ DC-cut capacitor
+	  
+  For RF front end, we use the values from the BOM of the Semtech **SX1262MB1DAS**, characterised at 868 MHZ band operation at $+22dBm$, as in the following table :
+#### BOM TABLE
 
 | RefDes                                    | MPN                                                      | Geom             | Value       | Qty | Description                                                                  |
 | ----------------------------------------- | -------------------------------------------------------- | ---------------- | ----------- | --- | ---------------------------------------------------------------------------- |
@@ -242,6 +263,12 @@ y=20 \times \log_{10}(\frac{1}{\sqrt{1 + (x \times 2 \times \pi \times R \times 
 | Additional or optional components         |                                                          |                  |             |     |                                                                              |
 | -                                         | M7566-05                                                 | Jumper 2.54mm    | -           | 1   | Red Jumper Socket 2.54mm on VDD_RADIO for DC supply or equivalent            |
 | -                                         | BMI-S-209-F                                              | Shield           | -           | 0   | Standard Surface Mount Shield in two parts with BMI-S-209-C cover (optional) |
+|                                           |                                                          |                  |             |     |                                                                              |
+### Notes on board stack-up and trace sizes + placement rules
+- The ground reference plane under the RF frontend (and ideally the whole LoRa circuit) should be as uninterrupted as possible
+- Board stackup shoudl be [] following x layer distances and y requirements for characteristic 50 ohm impedance
+- Dense via stitching is required around the whole circuit
+- A brass can or copper can is utilized to isolate the circuit from potential radiated noise
 ### SD Card application notes
 - Some TF cards still drive MISO even if CS is driven low : thus we put a buffer switch **SN74LVC1G125DBVR** to let us disconnect the card's MISO to avoid issues with other devices on the SPI bus
 - 
