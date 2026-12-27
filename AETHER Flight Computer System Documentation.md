@@ -2,7 +2,7 @@ This is the documentation for the AETHER Flight Computer system, which consists 
 This document covers hardware features, external communication with other modules, and inter - controller communication, as well as the main logic behind the code being run on each flight controller.
 
 >[!Note]
->For a detailed overview on the actual design of the PCB and it's internal architecture, see [[AETHER Flight computer PCB application notes & calculations]]
+>For a detailed overview on the actual design of the PCB and it's internal architecture, see [[AETHER Flight Controller PCB application notes & calculations]]
 >For a quick presentation of the system, see 
 # Unit Assembly
 ## Mechanical mounting

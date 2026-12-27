@@ -25,7 +25,7 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "AETHER Flight Computer System.md",
+                "file": "AETHER Flight Computer System Documentation.md",
                 "mode": "source",
                 "source": false,
                 "backlinks": null,
@@ -33,7 +33,7 @@
                 "inlineTitle": null
               },
               "icon": "lucide-file",
-              "title": "AETHER Flight Computer System"
+              "title": "AETHER Flight Computer System Documentation"
             }
           },
           {
@@ -111,7 +111,7 @@
       }
     ],
     "direction": "horizontal",
-    "width": 300
+    "width": 270.3000183105469
   },
   "right": {
     "id": "fd469e512c403da7",
@@ -127,7 +127,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "AETHER Flight computer PCB application notes & calculations.md",
+                "file": "AETHER Flight Controller PCB application notes & calculations.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -146,7 +146,7 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "AETHER Flight computer PCB application notes & calculations.md",
+                "file": "AETHER Flight Controller PCB application notes & calculations.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               },
@@ -189,7 +189,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "AETHER Flight computer PCB application notes & calculations.md",
+                "file": "AETHER Flight Controller PCB application notes & calculations.md",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
@@ -220,10 +220,10 @@
   },
   "active": "376803597ed40f85",
   "lastOpenFiles": [
-    "Presentation.md",
-    "AETHER Flight Computer System.md",
+    "AETHER Flight Controller PCB application notes & calculations.md",
     "AETHER Flight Computer System Documentation.md",
-    "AETHER Flight computer PCB application notes & calculations.md",
+    "README.md",
+    "Presentation.md",
     "Datasheets/Compute/RP-008373-DS-2-rp2350-datasheet.pdf",
     "Images/Application design of SX1262.png",
     "Images/CL21A226MAYNNNE DC BIAS.png",

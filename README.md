@@ -10,4 +10,4 @@ Consider a pressure vessel design for the board or a black box style design to s
 
 >[!Note]
 >For more detailed information as to the system architecture, consult the [[AETHER Flight Computer System Documentation]]
->For a thorough understanding and overview of the PCB's themselves, consult the [[AETHER Flight computer PCB application notes & calculations]]
+>For a thorough understanding and overview of the PCB's themselves, consult the [[AETHER Flight Controller PCB application notes & calculations]]
